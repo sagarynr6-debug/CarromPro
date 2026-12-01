@@ -1,83 +1,20 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Carrom Pro Tool</title>
-<style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
-  text-align: center;
-}
-.container {
-  max-width: 420px;
-  margin: 40px auto;
-  padding: 20px;
-}
-h1 { color: #ffc857; }
-.card {
-  background: #1e293b;
-  padding: 20px;
-  border-radius: 15px;
-  margin-top: 20px;
-}
-button {
-  background: #ffc857;
-  border: none;
-  padding: 13px 25px;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: bold;
-}
-input {
-  padding: 12px;
-  width: 85%;
-  border-radius: 8px;
-  border: none;
-  margin: 12px 0;
-}
-</style>
-</head>
-<body>
-<div class="container">
-  <h1>Carrom Pro Tool</h1>
-  <div class="card">
-    <h2>Welcome Player!</h2>
-    <p>Carrom Practice & Score Tool</p>
-    <input type="text" id="player" placeholder="Enter Player Name">
-    <br>
-    <button onclick="startTool()">Start Tool</button>
-    <p id="result"></p>
-  </div>
-  <div class="card">
-    <h3>Score Counter</h3>
-    <h1 id="score">0</h1>
-    <button onclick="changeScore(1)">+1 Point</button>
-    <button onclick="changeScore(-1)">-1 Point</button>
-    <button onclick="resetScore()">Reset</button>
-  </div>
-</div>
-<script>
-let score = 0;
+name: Carrom Pro Tool
 
-function startTool() {
-  let name = document.getElementById("player").value.trim();
-  document.getElementById("result").innerText =
-    name ? "Welcome " + name + "!" : "Please enter your name";
-}
+on:
+  workflow_dispatch:
 
-function changeScore(value) {
-  score = Math.max(0, score + value);
-  document.getElementById("score").innerText = score;
-}
+permissions:
+  contents: read
 
-function resetScore() {
-  score = 0;
-  document.getElementById("score").innerText = score;
-}
-</script>
-</body>
-</html>
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML file
+        run: |
+          test -f index.html
+          echo "Carrom Pro Tool HTML file found"
+          
